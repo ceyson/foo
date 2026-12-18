@@ -1,0 +1,84 @@
+I accept your assessment.
+
+We have an existing functional comparison engine. We will preserve it and implement only the preparation and orchestration enhancements required for my desired workflow.
+
+Let's settle the remaining decisions.
+
+**1. Numerical comparison**
+
+Default global numerical policy:
+
+- `atol=1e-6`
+- `rtol=0`
+- Applicable to non-key floating-point calculation columns.
+- Key fields and explicitly designated exact-valued fields must match exactly.
+- Preserve column-specific overrides.
+- Preserve full numerical discrepancy reporting, including differences that pass tolerance.
+
+Both tolerances must be user-adjustable.
+
+**2. Source formats**
+
+Use the existing, successfully tested SAS CSV and Python Parquet reading conventions as defaults.
+
+Do not introduce generalized automatic format detection.
+
+If a particular dataset requires different date or numeric encoding rules, use explicit configuration or existing contract metadata.
+
+Do not silently guess ambiguous formats.
+
+**3. Schema handling**
+
+For a new comparison, generate an initial schema representation using the SAS reference and verify compatibility with the Python dataset.
+
+Preserve the existing schema-validation behavior.
+
+Allow the initial schema and contract to be reviewed and saved for subsequent comparisons.
+
+Do not automatically overwrite previously approved schemas or contracts.
+
+**4. Failure classification**
+
+Provide clear PASS, FAIL, and ERROR outcomes.
+
+PASS means all applicable comparison requirements are satisfied.
+
+FAIL means a numerical, structural, key, or other validation requirement is violated.
+
+ERROR means the comparison could not be executed reliably because of invalid configuration, unreadable inputs, ambiguous formats, or another execution problem.
+
+A newly generated contract must not silently be treated as an approved contract.
+
+**5. Scope**
+
+Preserve the existing comparator, hexadecimal diagnostics, JSON capabilities, reports, and verified comparison behavior.
+
+No replacement library.
+
+No new comparison engine.
+
+No automatic adjustment of tolerances to obtain passing results.
+
+No unnecessary abstractions.
+
+We are improving the operational interface to the existing implementation, not generalizing the project into a standalone validation product.
+
+**Next task**
+
+Identify the minimum changes required in the existing files to support:
+
+- Supplying SAS CSV and Python Parquet paths.
+- Supplying record keys.
+- Supplying global numerical tolerances.
+- Preparing initial schemas and contracts where necessary.
+- Reusing established contracts.
+- Executing the existing engine.
+- Producing the existing reports.
+
+Show the exact existing files and functions that require modification.
+
+Explain the proposed command interface and distinguish one-time setup from repeated comparison.
+
+Do not redesign the architecture.
+
+Do not generate code until we have agreed on the small implementation plan.
