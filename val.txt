@@ -1,0 +1,66 @@
+# Desired Validation Workflow
+
+I want to simplify the operational experience of our existing SAS-to-Python reconciliation framework.
+
+I am not asking for a replacement architecture or a rewrite of the comparison engine.
+
+I want to establish whether the existing implementation can support the following straightforward workflow.
+
+## User Experience
+
+For any dataset I want to validate, I should be able to:
+
+1. Specify the SAS reference dataset as a CSV file.
+2. Specify the corresponding Python dataset as a Parquet file.
+3. Specify the record-identifying key column or columns.
+4. Specify a global absolute numerical tolerance (`atol`), initially considering `1e-6`, with `rtol=0`.
+5. Execute the comparison.
+6. Receive the established validation reports, including structural results, numerical discrepancies, and detailed diagnostics.
+
+The global tolerance should apply to eligible floating-point columns. Identifiers, dates, categorical fields, and other exact-valued columns should retain appropriate exact comparison requirements.
+
+I should not ordinarily have to create or modify JSON schemas and numerical contracts manually before comparing a new pair of datasets.
+
+If those files are required internally, I want to understand whether they can be generated automatically using the supplied datasets, comparison keys, and global tolerance policy.
+
+The supplied tolerance is an explicit acceptance criterion, not something to be adjusted automatically until a comparison passes.
+
+## Expected Behavior
+
+The comparison should:
+
+- Align records using the specified keys.
+- Detect missing records and duplicate keys.
+- Identify unexpected schema differences.
+- Handle missing values explicitly.
+- Apply the global numerical tolerance to appropriate columns.
+- Identify and report columns or records exceeding that tolerance.
+- Preserve the existing detailed reporting and floating-point diagnostics.
+- Return an unambiguous PASS or FAIL result, with execution/configuration errors distinguished from validation failures.
+
+Column-specific exceptions should remain supported when justified, but they should not be mandatory for routine use.
+
+## Desired Interface
+
+Ideally, I envision something conceptually like:
+
+python compare.py --sas reference.csv --python result.parquet --keys ID DATE --atol 1e-6 --rtol 0
+
+This is an illustrative interface, not a requirement to create a new script if the existing implementation already supports equivalent functionality.
+
+## Your Task
+
+Review the existing validator and determine:
+
+1. Can it already support this workflow?
+2. What exact command would I execute today?
+3. Which JSON schemas or contracts are mandatory, and why?
+4. Can default contracts be established automatically?
+5. Which existing capabilities would be preserved?
+6. What is the smallest change necessary, if any, to achieve this workflow?
+
+Do not generate code yet.
+
+Do not propose DataComPy or an architectural replacement unless the existing implementation cannot reasonably meet these requirements.
+
+**My objective is to make validation a routine operation, not an iterative conversation with an LLM.**
