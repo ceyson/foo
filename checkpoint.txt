@@ -1,0 +1,25 @@
+Before we end this session, produce a comprehensive but concise checkpoint of our current work.
+
+I need to be able to resume tomorrow, potentially in a new conversation, without reconstructing our decisions.
+
+Document:
+
+1. **Project context:** The SAS-to-Python migration, technical environment, and established project architecture.
+2. **Completed work:** What has been implemented, tested, and confirmed, particularly the reproducible project scaffold and environment bootstrap.
+3. **Existing validator:** Its architecture, capabilities, numerical contracts, JSON schemas, diagnostics, and reporting.
+4. **Current objective:** Simplify the validator's operation so I can specify a SAS CSV, Python Parquet file, comparison keys, and global `atol`/`rtol`, then execute the comparison without repeated LLM intervention.
+5. **Decisions made:** What we have agreed to preserve, what remains open, and what we have explicitly decided not to redesign.
+6. **Outstanding questions:** Particularly how the validator handles default tolerances, contract generation, and six-decimal numerical agreement.
+7. **Next actions:** The exact next steps for tomorrow, in priority order.
+
+Distinguish confirmed facts from assumptions or unresolved questions.
+
+Include actual filenames, commands, and configuration details only when supported by the conversation or available source code.
+
+Do not propose additional work or redesign anything.
+
+**Format the result as a standalone Markdown handoff document titled `SESSION_CHECKPOINT.md`.**
+
+It must contain enough context for another LLM conversation to continue the work without access to this conversation.
+
+End with a short section titled "Resume Here" containing the precise task we should perform next.
