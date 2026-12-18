@@ -1,0 +1,39 @@
+You have stated that the existing validator is a functioning, parameterized comparison engine and does not require architectural changes.
+
+That may be correct, but I want to distinguish the capabilities of the comparison engine from the manual effort required to operate it.
+
+Historically, I have had to execute PowerShell commands to generate JSON schemas and comparison contracts, run comparisons, investigate floating-point discrepancies, and adjust numerical tolerances.
+
+Some discrepancies occurred around the tenth decimal place or beyond.
+
+The organization has indicated that agreement to six decimal places is acceptable, although the exact comparison rule and applicability still need to be confirmed.
+
+I want you to demonstrate how the existing implementation handles this workflow.
+
+Specifically:
+
+1. Identify the actual commands needed to generate dataset schemas and initial comparison contracts. Explain which operations are one-time setup and which must be repeated.
+
+2. Identify where default numerical tolerances are defined and whether they can be applied to eligible floating-point columns without manually listing every feature.
+
+3. Explain how column-specific exceptions are configured.
+
+4. Explain whether the engine supports six-decimal rounding equality, absolute tolerance, relative tolerance, or some combination. Show the actual comparison formula used.
+
+5. Demonstrate the complete existing workflow for comparing a new SAS reference dataset against its Python counterpart, from initial setup through reporting.
+
+6. Identify every step requiring manual intervention and explain whether it is necessary.
+
+7. Determine whether routine comparisons can execute repeatedly using established contracts without involving an LLM.
+
+8. Explain how structural differences, missing values, duplicate keys, and exact-valued columns are handled independently of floating-point tolerances.
+
+9. Identify the smallest changes, if any, needed to make this process convenient for a new developer.
+
+Do not propose DataComPy or another replacement unless the existing engine demonstrably cannot satisfy these requirements.
+
+Do not generate new code yet.
+
+Use actual filenames, configuration fields, functions, and commands from the existing implementation where available. If the current source is not available, identify what must be inspected rather than inventing details.
+
+**I want to know whether the current validator already meets my needs and merely requires a documented, standardized operating procedure.**
