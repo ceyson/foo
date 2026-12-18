@@ -1,0 +1,77 @@
+We previously developed a SAS-to-Python dataset reconciliation framework in this conversation.
+
+I am now establishing a reproducible project scaffold and want to reassess the validator before transferring it into that foundation.
+
+The validator has valuable capabilities, including numerical comparison, hexadecimal floating-point diagnostics, JSON contracts, dataset schemas, and detailed reporting.
+
+However, its operation currently involves substantial manual interaction with this LLM, particularly when analyzing discrepancies and establishing numerical tolerances.
+
+I want to preserve useful capabilities while simplifying routine operation.
+
+**Do not generate code or propose a replacement architecture yet.**
+
+### Task 1: Reconstruct the existing implementation
+
+Based on our previous work, identify:
+
+- The validator's principal modules and functions.
+- Dataset input formats and loading mechanisms.
+- Row alignment and comparison-key handling.
+- Schema and structural validation.
+- Numerical comparison rules.
+- Absolute and relative tolerance handling.
+- Hexadecimal and floating-point diagnostics.
+- JSON schemas and contracts.
+- Report generation and output formats.
+- Relevant tests.
+
+Distinguish what is confirmed from what you only infer or recall.
+
+Do not invent filenames, functions, or capabilities. If the current source is unavailable, say so explicitly.
+
+### Task 2: Explain the complete current workflow
+
+Describe the steps required to reconcile one SAS dataset against its Python equivalent, from locating the inputs to obtaining the final reports.
+
+Identify each manual action, especially actions requiring an LLM conversation.
+
+### Task 3: Explain the rationale
+
+For each significant component, explain:
+
+- What problem motivated it.
+- Whether it addressed a demonstrated issue.
+- Whether it is necessary for routine validation.
+- Whether it is primarily useful for investigating failures.
+
+Identify capabilities that may overlap or duplicate one another.
+
+### Task 4: Identify simplification opportunities
+
+Evaluate how the existing implementation could support a parameterized, repeatable comparison process that:
+
+- Accepts dataset inputs and comparison keys.
+- Applies established numerical contracts.
+- Runs without interactive LLM assistance.
+- Preserves existing useful reporting.
+- Provides detailed numerical diagnostics when necessary.
+- Returns an unambiguous validation result.
+
+Do not automatically adjust tolerances to make comparisons pass.
+
+Consider whether the existing comparator can support this directly or whether an established comparison library, such as DataComPy, might simplify implementation.
+
+Do not recommend replacing working components without identifying the specific benefit and any lost functionality.
+
+### Deliverable
+
+Provide a factual assessment containing:
+
+1. Existing capabilities and component inventory.
+2. Current execution workflow.
+3. Manual intervention points.
+4. Essential versus optional capabilities.
+5. Opportunities to simplify routine operation.
+6. Information requiring verification against the actual source files.
+
+**Do not modify or generate code. I want to understand what we already have before deciding what to change.**
