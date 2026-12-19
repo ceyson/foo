@@ -1,0 +1,27 @@
+The individual dataset comparison interface is now implemented.
+
+It accepts the SAS reference CSV, Python Parquet file, comparison keys, and numerical tolerances.
+
+This is appropriate for individual comparisons, but manually supplying paths and parameters becomes tedious when validating multiple outputs from a stage or across the entire pipeline.
+
+I want to preserve the existing individual comparison workflow while considering a small batch orchestration capability.
+
+Desired behavior:
+
+- Compare one explicitly specified dataset pair, as currently implemented.
+- Validate all registered datasets from a specified processing stage.
+- Validate all registered datasets across the pipeline.
+- Use the selected pipeline run to resolve Python checkpoint locations.
+- Reuse established SAS reference paths, keys, schemas, contracts, and numerical tolerances.
+- Preserve the existing per-dataset reports.
+- Produce a concise aggregate PASS/FAIL/ERROR summary.
+
+Before proposing changes, examine whether our existing dataset mappings, contracts, and run metadata already provide the information needed to identify comparison pairs.
+
+Do not introduce another configuration system if the existing project structure can support this.
+
+Do not change the comparison algorithms or reporting internals.
+
+Identify the minimum additional orchestration required and distinguish necessary changes from optional conveniences.
+
+Do not generate code yet.
