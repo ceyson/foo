@@ -1,0 +1,41 @@
+We are suspending further validator enhancements for now.
+
+The existing SAS-to-Python comparison engine is operational, and the new parameterized single-dataset comparison interface has been successfully tested.
+
+Additional convenience features, including interactive menus and batch validation, are deferred. They are not current requirements.
+
+An external reviewer will be examining this work.
+
+I want to document the existing validation implementation accurately and comprehensively without modifying it.
+
+Please inspect the current validation source, configuration, tests, and reporting components that are available to you.
+
+Produce a technical document suitable for an external reviewer, covering:
+
+1. The validator's purpose, scope, and relationship to the SAS-to-Python migration.
+2. The implemented architecture and principal components.
+3. SAS CSV and Python Parquet input requirements.
+4. Record alignment, comparison keys, and structural checks.
+5. Numerical comparison methodology, including absolute and relative tolerances.
+6. Exact-value comparisons, missing values, and special data-type handling.
+7. JSON schema and contract preparation, approval, and reuse.
+8. The distinction between numerical acceptance criteria and diagnostic reporting.
+9. The purpose and interpretation of hexadecimal floating-point diagnostics.
+10. The actual commands for preparing and executing comparisons.
+11. Generated reports, their contents, and how to interpret them.
+12. Relevant pytest coverage and known validation limitations.
+13. How a reviewer can independently reproduce a comparison.
+
+Use actual filenames, functions, configuration fields, and command-line arguments from the implementation.
+
+Do not invent capabilities or claim that tests establish more than they actually demonstrate.
+
+Distinguish implemented behavior from intended behavior and proposed enhancements.
+
+Include a concise worked example using an existing known-good dataset comparison, with the actual command and representative report output.
+
+The documentation should be sufficient for a technically competent reviewer to understand, execute, and assess the validator without relying on this LLM conversation.
+
+**Do not generate or modify any Python code, batch files, comparison contracts, or schemas.**
+
+Our objective is to document the existing, functioning system—not expand it.
