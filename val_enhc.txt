@@ -1,0 +1,33 @@
+The validator enhancement has been implemented, but I overlooked one usability requirement.
+
+I still have to manually enter commands in the terminal to run comparisons.
+
+Our project scaffold already uses Windows batch files to bootstrap environments and execute the ETL pipeline. These launchers have been tested and do not depend on an activated virtual environment.
+
+I want validation to follow the same approach.
+
+Please assess the minimum implementation needed to provide a double-clickable `validate.bat` launcher.
+
+For established datasets, the user should be able to select a comparison from a simple numbered menu. The launcher should retrieve its configured SAS CSV, Python Parquet, keys, numerical tolerances, and contract, then execute the existing validator and display the result.
+
+Also provide an option to execute all established comparisons.
+
+Preserve the ability to use the existing command-line interface directly.
+
+The launcher must:
+
+- Reuse our existing project-specific virtual-environment resolution mechanism.
+- Not depend on an activated terminal environment.
+- Use the existing comparison engine and reports.
+- Identify the Python pipeline run being validated.
+- Display PASS, FAIL, or ERROR for each comparison.
+- Display the location of generated reports.
+- Remain open after execution so the user can read the results.
+
+Determine whether existing contracts and configuration already provide sufficient information to populate the selection menu.
+
+Prefer a straightforward batch launcher and existing Python functionality. Do not introduce a GUI framework, another comparison engine, or a new configuration system unless genuinely necessary.
+
+Do not modify the underlying numerical comparison logic.
+
+First explain the minimum changes required.
