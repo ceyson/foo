@@ -1,0 +1,320 @@
+I am undertaking a migration of a legacy SAS ETL pipeline
+to Python, DuckDB SQL and Polars.
+
+The original ETL consists of nine sequential SAS programs,
+totaling approximately 40,000 lines of code.
+
+The first SAS program has been translated. However, there
+is concern that the resulting implementation exhibits
+excessive decomposition, unnecessary abstraction and
+avoidable implementation complexity.
+
+I will provide two sets of source code:
+
+SOURCE SET A:
+The current Python application, SQL files and associated
+configuration. This consists of 41 files distributed across
+11 numbered submissions.
+
+SOURCE SET B:
+The original SAS program corresponding to Stage 01,
+which will be supplied separately.
+
+For now, receive Source Set A.
+
+Treat all 11 submissions as parts of a single codebase.
+Individual files may span multiple submissions.
+
+Acknowledge receipt of each submission and identify its
+part number. Do not begin analysis, propose changes or
+generate replacement code until explicitly instructed.
+
+Do not interpret the absence of tests, validation code
+or deployment infrastructure in these submissions as
+evidence that those components do not exist.
+
+Upon receipt of the final submission, I will provide
+the structural review instructions.
+
+
+
+
+
+
+
+
+ROLE
+
+Act as a senior Python software engineer conducting a
+structural and maintainability review of a SAS-to-Python
+ETL migration.
+
+All 11 submissions comprising Source Set A have now
+been provided.
+
+Before proceeding, reconcile the received source files
+against the supplied source inventory. Identify missing
+files, incomplete file fragments or unavailable context.
+
+Do not invent the contents of unavailable source code.
+
+
+1. PROJECT CONTEXT
+
+The original ETL consists of nine sequential SAS
+programs totaling approximately 40,000 lines.
+
+The first SAS program, approximately 4,000 lines, has
+been translated into Python and DuckDB SQL, with Polars
+used for dataframe transformations.
+
+There is concern that the implementation introduces
+more complexity than is necessary to reproduce the
+original SAS processing logic.
+
+The objective is to establish a simpler, maintainable
+implementation and a repeatable translation approach
+for the remaining eight SAS programs.
+
+This is not an architectural redesign, feature
+development or runtime optimization exercise.
+
+
+2. ESTABLISHED ARCHITECTURE
+
+Preserve the existing separation of responsibilities:
+
+- config/: constants, parameters, business rules and
+  dataset definitions.
+- io/: shared input/output functionality.
+- processing/: functional implementations of data
+  transformations, calculations and SQL.
+- stages/: orchestration of processing logic.
+- settings/: runtime configuration.
+
+Preserve DuckDB for SQL-based processing and Polars
+for dataframe transformations.
+
+The existing environment bootstrap, runtime execution,
+logging, checkpointing and validation infrastructure
+are established components and are outside the scope
+of this review.
+
+
+3. REVIEW SCOPE
+
+PRIMARY REVIEW SCOPE:
+
+- Stage 01 processing logic.
+- Stage-specific configuration.
+- Stage 01 orchestration.
+- Functions, SQL files and modules introduced to support
+  the translation of the first SAS program.
+- Stage-specific abstractions and helper functions.
+
+CONTEXT ONLY:
+
+- Shared input/output infrastructure.
+- Runtime settings and configuration resolution.
+- Pipeline-level orchestration.
+- Project entry points.
+- Existing diagnostic and audit utilities.
+- Dependency and package configuration.
+
+Context-only components are supplied to establish
+dependencies and execution behavior.
+
+Do not propose modifications to those components unless
+a specific, demonstrable defect or dependency prevents
+simplification of Stage 01.
+
+Tests and the validation framework are intentionally
+excluded from this review.
+
+
+4. EVALUATION CRITERIA
+
+Evaluate whether each stage-specific module and function
+provides a justified engineering or business benefit.
+
+Specifically identify:
+
+- Excessive fragmentation of cohesive processing logic.
+- Modules that unnecessarily separate closely related
+  operations.
+- Functions that only delegate to another function.
+- Unnecessary wrappers around native library operations.
+- Trivial helper functions that introduce indirection.
+- Duplicate or substantially overlapping functionality.
+- Unnecessary parameterization of fixed business rules.
+- Configuration fragmentation.
+- Speculative abstractions without demonstrated reuse
+  or requirements.
+- Excessive intermediate dataframe assignments.
+- Unnecessarily complicated control flow.
+- Implementations that obscure the original processing
+  sequence.
+- Python logic that could reasonably remain within
+  an existing SQL implementation.
+
+A separate module or function should be justified by
+one or more of the following:
+
+- A cohesive processing responsibility.
+- Meaningful computational or business complexity.
+- Improved readability.
+- Independent testability.
+- Demonstrated reuse.
+- Isolation of a specific business rule.
+- A necessary interface or dependency boundary.
+
+Do not assume that a small function or a function used
+only once is inherently unnecessary.
+
+Do not assume that reducing file count or line count
+automatically improves maintainability.
+
+
+5. TRANSLATION CONSIDERATIONS
+
+Distinguish where possible between:
+
+A. Complexity inherent in the business logic.
+
+B. Complexity required to implement equivalent behavior
+   using Python, Polars or DuckDB.
+
+C. Complexity introduced by discretionary implementation
+   and architectural decisions.
+
+Focus simplification recommendations on category C.
+
+The original SAS code has not yet been supplied.
+Accordingly, conclusions about SAS equivalence must
+remain provisional.
+
+Identify which findings require examination of the
+original SAS program.
+
+
+6. CONSTRAINTS
+
+Do not propose:
+
+- New architectural layers.
+- New dependencies.
+- New configuration mechanisms.
+- Speculative reusable frameworks.
+- Additional functionality.
+- Changes to business rules.
+- Changes to established runtime infrastructure.
+- Changes to the existing validation infrastructure.
+- Changes justified solely by reducing line count.
+
+Preserve existing functional behavior, processing
+sequence, dataset interfaces and output contracts.
+
+
+7. REQUIRED DELIVERABLES
+
+A. IMPLEMENTATION INVENTORY
+
+Provide:
+
+- Number of files by architectural category.
+- Stage-specific versus shared infrastructure files.
+- Source line counts by category, where available.
+- Responsibilities of each Stage 01 module.
+- Observed dependencies between modules.
+- Observed Stage 01 execution sequence.
+
+Distinguish measured information from estimates.
+
+
+B. SIMPLIFICATION FINDINGS
+
+For each finding, provide:
+
+- Finding identifier.
+- Specific file paths and function names.
+- Description of the identified complexity.
+- Evidence from the actual source code.
+- Why the complexity may be unnecessary.
+- Proposed simplification.
+- Expected maintainability benefit.
+- Behavioral and dependency risks.
+- Whether SAS source is required to confirm the finding.
+
+Classify findings as:
+
+- Confirmed structural issue.
+- Potential simplification requiring SAS review.
+- Justified complexity that should be retained.
+
+
+C. PRELIMINARY CONSOLIDATION PLAN
+
+For each Stage 01 source file, provide:
+
+- Existing file path.
+- Recommended action: retain, merge, simplify or remove.
+- Proposed destination, where applicable.
+- Rationale.
+- Dependencies affected.
+- Validation requirements.
+
+
+D. PROPOSED DIRECTORY STRUCTURE
+
+Present the proposed Stage 01 directory structure
+following consolidation.
+
+Identify which existing shared infrastructure files
+would remain unchanged.
+
+
+E. ESTIMATED IMPACT
+
+Compare the current and proposed implementations using:
+
+- Stage-specific file count.
+- Function count.
+- Estimated source line count.
+- Layers of indirection.
+- Readability.
+- Maintainability.
+- Traceability to the processing sequence.
+
+Do not manufacture quantitative estimates that cannot
+be reasonably supported.
+
+
+8. REVIEW QUALITY REQUIREMENTS
+
+Ground every recommendation in the supplied code.
+
+Do not provide generic Python best practices without
+connecting them to a specific finding.
+
+Do not invent dependencies, interfaces, requirements
+or business rules.
+
+Where context is missing, state the limitation.
+
+Prioritize findings by their practical maintainability
+benefit and risk, rather than their cosmetic effect.
+
+Identify components that are already appropriately
+implemented and should remain unchanged.
+
+
+9. EXECUTION RESTRICTION
+
+Produce the structural assessment and preliminary
+consolidation plan only.
+
+Do not generate replacement code.
+
+The preliminary findings will subsequently be assessed
+against the original SAS source before implementation
+decisions are approved.
