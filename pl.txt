@@ -1,0 +1,39 @@
+The maintainability assessment is accepted as the basis
+for completing Stage 01.
+
+Broad architectural reconsideration is now closed unless
+a specific defect or demonstrated maintenance obstacle
+warrants reopening it.
+
+Using the findings from the Python implementation review,
+SAS comparative review and maintenance assessment, produce
+a consolidated Stage 01 remediation and completion plan.
+
+For each action, identify:
+
+- Associated finding identifiers.
+- Specific files and functions affected.
+- Required modification.
+- Dependencies and implementation sequence.
+- Required tests or validation.
+- Objective completion criteria.
+
+Organize the plan into:
+
+1. Translation fidelity corrections.
+2. Consolidation of duplicated authorities.
+3. Essential documentation.
+4. Maintenance and validation walkthroughs.
+5. Ownership requirements and remaining limitations.
+6. Reusable development guidance for Stages 02–09.
+
+Distinguish mandatory actions from optional improvements.
+
+Do not introduce new functionality, speculative abstractions
+or additional architectural changes.
+
+Once mandatory actions are completed and verified, Stage 01
+will be considered complete, subject to any explicitly
+recorded limitations.
+
+Do not modify code yet. First provide the implementation plan.
