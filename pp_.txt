@@ -1,0 +1,52 @@
+The consolidated Stage 01 remediation and completion plan
+is accepted as the working basis for implementation.
+
+We are now transitioning from assessment and planning
+to implementation.
+
+Proceed with Batch 1: Translation Fidelity Corrections.
+
+Address the previously identified findings concerning:
+
+- Extraction ordering.
+- Missing-date quarter representation.
+- Ordered-schema behavior.
+- SAS-reference behavior.
+
+For findings requiring verification rather than a confirmed
+code correction, establish whether a defect actually exists
+before proposing modifications.
+
+Use the existing review findings and supplied source code
+as the basis for implementation.
+
+For each necessary correction:
+
+1. Briefly explain the confirmed issue and its consequence.
+2. Identify the affected files.
+3. Provide the updated implementation.
+4. Provide any necessary new or updated pytest tests.
+5. Supply the exact commands required to execute the tests
+   and relevant SAS-to-Python validation.
+6. Specify the expected verification results.
+
+Group compatible corrections together where doing so
+reduces implementation effort without compromising
+verification.
+
+Do not generate another implementation plan or conduct
+another general review.
+
+Do not introduce optional improvements, new abstractions,
+unrelated refactoring or new functionality.
+
+Preserve existing interfaces and pipeline behavior except
+where changes are necessary to resolve confirmed findings.
+
+Identify any information or source code required to
+implement a correction safely that is no longer available
+in the conversation.
+
+Once Batch 1 is implemented and I have executed the tests
+and validation, we will proceed to Batch 2: Consolidation
+of Duplicated Authorities.
