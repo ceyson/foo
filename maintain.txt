@@ -1,0 +1,515 @@
+# Stage 01 Maintainability Assessment
+
+## 1. Background and objective
+
+We have completed a review of the Stage 01 Python implementation
+and a comparative review against the original SAS source.
+Findings and recommendations have been generated from both
+reviews.
+
+Building upon those reviews, conduct a targeted,
+maintenance-oriented assessment of the Stage 01 implementation.
+
+This assessment should complement, rather than restart or
+duplicate, the preceding reviews.
+
+The objective is to determine whether the Python implementation,
+following any necessary corrections and appropriate documentation,
+is sufficiently maintainable for its intended audience.
+
+The objective is not to establish an idealized architecture or
+continually optimize the existing implementation.
+
+## 2. Intended maintainer profile
+
+The intended maintainers are analysts and economists whose
+primary responsibilities include financial analysis, economic
+research, statistical methodology and analytical production.
+
+They are not professional software engineers or software
+developers.
+
+Their existing technical experience may include:
+
+- SAS programming.
+- SQL.
+- Statistical and econometric programming.
+- Financial and economic data analysis.
+- Varying levels of Python proficiency.
+
+They possess substantial domain and methodological expertise
+but may have limited familiarity with software architecture,
+design patterns, Python packaging and advanced programming
+abstractions.
+
+Assess maintainability relative to this audience rather than
+assuming the knowledge and experience of a professional
+Python developer.
+
+Prioritize the discoverability, readability, traceability and
+direct modification of business and analytical logic without
+sacrificing correctness, reproducibility, testability or
+operational reliability.
+
+## 3. Representative maintenance scenarios
+
+Assess how an intended maintainer would perform each of the
+following activities, where applicable to Stage 01:
+
+1. Change a date constant or analytical parameter.
+2. Add, remove or modify extracted fields.
+3. Change entity eligibility criteria.
+4. Add, remove or modify entity mappings.
+5. Add, remove or modify analytical calculations.
+6. Change join criteria.
+7. Change filtering criteria.
+8. Change sorting criteria.
+9. Identify input and output datasets.
+10. Understand the execution sequence and dependencies
+    between processing steps.
+11. Trace Python processing logic to its corresponding
+    SAS implementation.
+12. Investigate an unexpected analytical result or
+    SAS-to-Python validation discrepancy.
+13. Verify that a modification achieves its intended result
+    without inadvertently changing unrelated behavior.
+
+Where a scenario is not applicable to Stage 01, explicitly
+identify it as not applicable rather than constructing a
+hypothetical problem.
+
+## 4. Maintenance scenario assessment criteria
+
+For each applicable scenario, identify:
+
+- The logical entry point for the maintainer.
+- The relevant files, functions, SQL statements and
+  configuration definitions.
+- Files that must be consulted to understand the change.
+- Files that must actually be modified.
+- Dependencies between configuration and processing logic.
+- Potential downstream implications of the modification.
+- Available testing and verification procedures.
+- Existing documentation supporting the activity.
+- Documentation deficiencies.
+- Any unnecessary cognitive or technical burden.
+
+Distinguish between files that must be consulted and files
+that must be modified.
+
+Evaluate whether the maintainer can readily determine:
+
+- Where a change should be made.
+- Why it should be made there.
+- What the affected logic accomplishes methodologically.
+- What other processing may be affected.
+- How the change can be verified.
+
+## 5. Maintainability quality criteria
+
+Evaluate the implementation against the following
+maintainability characteristics.
+
+### 5.1 Discoverability
+
+Can a maintainer readily locate analytical logic using their
+knowledge of the underlying business process, methodology
+or original SAS implementation?
+
+Are business rules, calculations, configuration definitions
+and SQL queries named and organized in an intuitive manner?
+
+### 5.2 Locality of change
+
+Can a business or analytical requirement be modified without
+changing unrelated components?
+
+Are methodologically related calculations and processing
+operations grouped together where practical?
+
+Are authoritative definitions of parameters and business
+rules clearly identifiable?
+
+Identify unnecessary duplication or distribution of related
+logic across multiple locations.
+
+### 5.3 Comprehensibility
+
+Can a maintainer understand an analytical transformation
+without reconstructing unnecessarily fragmented execution
+paths across multiple functions and files?
+
+Are module responsibilities sufficiently clear?
+
+Do the existing abstractions improve understanding,
+testability or reuse, or do they introduce unnecessary
+indirection?
+
+Assess whether understanding a processing step requires
+programming knowledge disproportionate to the analytical
+task being performed.
+
+### 5.4 Modifiability
+
+Can an analyst or economist safely add, remove or modify
+analytical functionality?
+
+Are there identifiable insertion points for new calculations
+or modifications to existing processing logic?
+
+Can routine changes be performed without understanding
+unrelated engineering infrastructure?
+
+### 5.5 Testability and safety of modification
+
+Can a maintainer determine which tests or validation
+procedures are relevant to a proposed analytical change?
+
+Can the maintainer verify that the change produces its
+intended results and does not introduce unintended effects?
+
+Evaluate the accessibility of existing testing and
+validation capabilities from the maintainer's perspective.
+
+### 5.6 Traceability
+
+Can a maintainer reconcile the Python implementation with
+the original SAS methodology?
+
+Are the relationships between SAS processing sections,
+Python modules, functions, SQL queries, configuration
+definitions and output datasets sufficiently identifiable?
+
+Where the Python implementation deviates structurally from
+the SAS source, can the reason for that deviation and its
+methodological implications be understood?
+
+### 5.7 Simplicity and justified complexity
+
+Evaluate whether each meaningful module, abstraction or
+configuration layer serves an identifiable purpose.
+
+Prefer the simplest implementation that satisfies the
+established analytical and engineering requirements.
+
+Identify unnecessary wrappers, indirection, fragmentation,
+duplicated logic or speculative abstractions.
+
+Do not assume that fewer files necessarily constitute a
+simpler or more maintainable implementation.
+
+## 6. Analytical logic versus engineering infrastructure
+
+Distinguish between components that expose analytical and
+business logic and components that provide supporting
+engineering infrastructure.
+
+Analytical and business logic may include:
+
+- Date constants and analytical parameters.
+- Entity eligibility and mappings.
+- Field selections.
+- SQL queries.
+- Calculations.
+- Statistical transformations.
+- Joins, filters and sorting criteria.
+- Dataset-specific business rules.
+
+Supporting engineering infrastructure may include:
+
+- Environment bootstrap.
+- Dependency management.
+- Pipeline orchestration.
+- Execution context.
+- Logging.
+- Execution manifests.
+- Checkpoint management.
+- Data persistence.
+- Testing and validation infrastructure.
+
+Evaluate whether routine analytical maintenance can be
+performed without requiring detailed knowledge of unrelated
+engineering infrastructure.
+
+Distinguish between:
+
+1. Complexity inherent to the original SAS methodology.
+2. Technical complexity necessary to support reliable
+   Python execution.
+3. Complexity appropriately encapsulated within supporting
+   infrastructure.
+4. Unnecessary complexity exposed to analytical maintainers.
+
+Do not recommend removing justified engineering safeguards
+solely to make the analytical code appear simpler.
+
+Do not assume that LLM assistance is sufficient justification
+for an otherwise difficult-to-maintain implementation.
+
+Identify responsibilities that genuinely require technical
+expertise beyond that reasonably expected of an analyst or
+economist.
+
+Distinguish routine analytical maintenance from maintenance
+of the underlying software infrastructure.
+
+## 7. Documentation assessment
+
+Determine whether identified maintenance difficulties can
+be adequately addressed through documentation rather than
+structural changes.
+
+Evaluate the need for:
+
+- Module-level documentation.
+- Function-level docstrings.
+- Appropriate type hints.
+- Within-module narratives explaining analytical methodology.
+- Configuration documentation.
+- Documentation of configuration dependencies.
+- Processing sequence documentation.
+- Input and output dataset descriptions.
+- SAS-to-Python source crosswalks.
+- Maintenance instructions for representative changes.
+- Testing and validation instructions.
+
+For configuration definitions, assess whether the
+documentation should explain:
+
+- What the configuration represents.
+- Why it exists.
+- Its relationship to the original SAS implementation.
+- Which processing components consume it.
+- What changing it affects.
+- Applicable constraints or assumptions.
+- How a modification should be verified.
+
+For analytical processing functions, assess whether the
+documentation should explain:
+
+- The methodological purpose of the function.
+- Its inputs and outputs.
+- Relevant business rules.
+- Important transformations and assumptions.
+- Applicable configuration dependencies.
+- Correspondence to the original SAS implementation.
+- Relevant verification procedures.
+
+Documentation should serve both human maintainers and future
+LLM-assisted development.
+
+Avoid redundant documentation that merely restates obvious
+code syntax without explaining analytical intent or relevant
+implementation behavior.
+
+This section is an assessment of documentation requirements,
+not an instruction to generate or modify documentation yet.
+
+## 8. Reconciliation with previous reviews
+
+Explicitly incorporate the findings and recommendations
+from the preceding Python implementation review and SAS
+comparative review.
+
+For each identified maintenance concern, determine whether:
+
+- It is already addressed by an existing finding.
+- An existing recommendation would adequately resolve it.
+- It represents a previously unidentified issue.
+- It requires documentation rather than structural changes.
+- It requires testing or empirical validation.
+- It cannot be adequately assessed from the available
+  evidence.
+
+Distinguish between:
+
+- The current implementation.
+- The anticipated implementation following previously
+  proposed corrections and consolidations.
+
+Do not present proposed changes as already implemented.
+
+Do not duplicate previous findings unless additional
+maintenance-specific evidence materially changes their
+significance or recommended disposition.
+
+## 9. Classification of findings
+
+Classify findings using the following categories.
+
+### A. Demonstrable structural maintainability problem
+
+An identifiable architectural or implementation characteristic
+that materially impedes a representative maintenance activity.
+
+Provide specific source references, describe the maintenance
+burden and explain how the proposed correction would address
+that burden.
+
+### B. Documentation deficiency
+
+The existing implementation is structurally reasonable,
+but insufficient documentation impedes understanding,
+navigation or safe modification.
+
+Identify the specific documentation required.
+
+### C. Concern requiring empirical validation
+
+A plausible maintenance concern that cannot be established
+conclusively through source inspection alone.
+
+Identify an appropriate maintenance walkthrough, test or
+experiment that could establish whether the concern exists.
+
+### D. Acceptable architectural trade-off
+
+An implementation characteristic that introduces some
+complexity but provides a justified analytical, operational
+or engineering benefit.
+
+Explain the trade-off and why structural changes are not
+currently warranted.
+
+### E. Correctness or requirements defect
+
+An identifiable defect affecting translation fidelity,
+analytical results, reproducibility or established project
+requirements.
+
+Reconcile the defect with previous findings and distinguish
+it from maintainability concerns.
+
+For each finding, provide:
+
+- Finding identifier.
+- Applicable maintenance scenario.
+- Classification.
+- Relevant source references.
+- Description and supporting evidence.
+- Consequence for the intended maintainer.
+- Relationship to previous findings.
+- Recommended disposition.
+- Justification for the recommended disposition.
+
+## 10. Evidence and assessment constraints
+
+Apply the following constraints:
+
+- Do not modify code or project files.
+- Do not generate revised implementations at this stage.
+- Do not restart the preceding Python or SAS reviews.
+- Do not reopen completed bootstrap or validation framework
+  design decisions unless a concrete defect is identified.
+- Do not recommend architectural changes solely to reduce
+  file counts.
+- Do not introduce speculative abstractions or functionality.
+- Do not recommend structural changes based solely on
+  stylistic preferences.
+- Do not invent maintenance problems unsupported by the
+  source.
+- Do not introduce arbitrary maintainability thresholds
+  based on file counts, function counts or lines of code.
+- Do not confuse unfamiliarity with an implementation with
+  evidence that the implementation is defective.
+- Do not treat the LLM's ability to navigate the codebase as
+  proof that the intended maintainer can navigate it.
+- Every proposed structural change must address a specific,
+  demonstrated maintenance problem.
+- Where the existing implementation is satisfactory,
+  explicitly state that no change is warranted.
+
+Support findings with specific references to available
+source files, functions, configuration definitions and
+processing logic.
+
+Identify any source material or project context that is
+unavailable rather than assuming its contents.
+
+Distinguish demonstrated findings from judgments, assumptions
+and matters requiring human verification.
+
+## 11. Required deliverables
+
+### Deliverable 1: Maintenance scenario assessment matrix
+
+For each applicable maintenance scenario, provide:
+
+- Scenario.
+- Logical entry point.
+- Files and functions consulted.
+- Files and functions modified.
+- Configuration dependencies.
+- Downstream implications.
+- Verification procedures.
+- Identified maintenance friction.
+- Overall assessment.
+
+### Deliverable 2: Reconciliation of existing findings
+
+Identify which previous Python and SAS review findings
+address the maintenance scenarios and whether the existing
+recommendations remain justified.
+
+### Deliverable 3: New findings
+
+Identify genuinely new maintainability findings supported
+by the available source evidence.
+
+If no material new findings exist, explicitly state this.
+
+### Deliverable 4: Documentation requirements
+
+Identify the documentation necessary to facilitate routine
+maintenance and handover to analysts and economists.
+
+Distinguish essential documentation from optional
+enhancements.
+
+### Deliverable 5: Consolidated action list
+
+Produce a consolidated action list distinguishing:
+
+- Necessary correctness corrections.
+- Necessary structural changes.
+- Necessary documentation.
+- Matters requiring empirical validation.
+- Optional improvements that may be deferred.
+- Existing implementation characteristics requiring
+  no further action.
+
+Reconcile this action list with the preceding reviews.
+
+### Deliverable 6: Reusable development guidance
+
+Extract concise, actionable engineering requirements
+that should inform the implementation of Stages 02–09.
+
+These requirements should address demonstrated lessons
+from Stage 01 rather than introduce speculative standards.
+
+Distinguish requirements applicable to the remaining stages
+from decisions specific to Stage 01.
+
+### Deliverable 7: Overall conclusion
+
+Provide an overall assessment of Stage 01's maintainability
+for its intended audience.
+
+Distinguish between:
+
+- Current maintainability.
+- Anticipated maintainability following necessary changes.
+- Remaining uncertainties.
+- Limitations of the source-based assessment.
+- Any responsibilities requiring a designated technical owner.
+
+State whether additional architectural changes are warranted
+and explain why.
+
+The final conclusion should establish a defensible basis
+for completing Stage 01 and proceeding to subsequent stages.
+
+The objective is sufficient maintainability, analytical
+transparency and safe modification for the intended audience,
+not indefinite architectural refinement.
