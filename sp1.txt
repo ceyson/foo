@@ -1,0 +1,57 @@
+Proceed with Batch 1 using the available primary source.
+
+The original Stage 01 pytest tests and fixtures are not
+currently available and will need to be rebuilt where
+necessary.
+
+Develop focused pytest tests and minimal synthetic fixtures
+to verify the behavior associated with the Batch 1
+findings.
+
+Where a finding requires additional evidence to establish
+whether a defect exists, distinguish that finding from
+confirmed defects and avoid speculative modifications.
+
+The SAS-to-Python validation framework has been rebuilt
+since the original Stage 01 implementation and has not
+yet been executed against this implementation or its
+proposed corrections.
+
+I can supply the two files implementing the current
+validation framework to establish the applicable
+validation invocation and requirements.
+
+Do not redesign or extend the validation framework unless
+a concrete defect prevents its intended operation.
+
+Proceed with:
+
+1. Source-based verification of the identified findings.
+2. Implementation of confirmed corrections.
+3. Focused pytest tests and necessary synthetic fixtures.
+4. Instructions for executing the tests locally.
+5. Integration verification using the existing pipeline.
+6. Identification of outstanding SAS-reference validation
+   requirements.
+
+Distinguish explicitly between:
+
+- Source-supported implementation decisions.
+- Unit-tested behavior.
+- Integration-tested behavior.
+- SAS-reference output equivalence.
+
+Do not claim that tests have passed unless execution
+results have been supplied.
+
+Do not claim SAS-to-Python output equivalence until the
+existing validation framework has been executed against
+appropriate reference outputs and the results assessed.
+
+Record unavailable reference materials and unresolved
+verification requirements in the remediation status.
+
+Do not conduct another general review or introduce
+unrelated improvements.
+
+Proceed with implementation.
