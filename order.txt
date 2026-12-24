@@ -1,0 +1,42 @@
+Observation order is methodologically significant because
+subsequent processing includes positional lags and rolling
+calculations.
+
+This raises a potentially general verification requirement
+for the remaining SAS migration stages.
+
+The existing SAS reference datasets are exported as CSV,
+and the corresponding Python datasets are stored as Parquet.
+
+Assess whether the existing validation framework already
+verifies:
+
+1. Observation-order equivalence before any sorting or
+   key-based alignment.
+2. Column-order equivalence.
+
+If these capabilities are absent, propose the smallest
+targeted enhancement to the existing validation framework
+that would support independent, configurable verification
+of both ordering requirements.
+
+The assessment should address:
+
+- Preservation of SAS observation order during CSV export.
+- Preservation of observed row sequence when reading
+  the corresponding Parquet file.
+- Key uniqueness and duplicate-key behavior.
+- Date and missing-value normalization.
+- The distinction between exact sequence equivalence and
+  methodologically required ordering.
+- Reporting of ordering discrepancies independently of
+  value discrepancies.
+
+Preserve the existing validation behavior and interfaces
+where practical.
+
+Do not redesign the validation framework or introduce
+unrelated functionality.
+
+First establish whether a genuine verification gap exists
+and whether it can be resolved through a minimal extension.
