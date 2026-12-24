@@ -1,0 +1,34 @@
+Provisional validation of the final Stage 01 datasets
+has established value equivalence, including features
+derived through order-dependent calculations such as
+lags and rolling means.
+
+This constitutes indirect evidence that the ordering
+semantics are correct for the evaluated inputs.
+
+However, the existing validation results do not
+independently establish observation-order equivalence
+at intermediate processing boundaries.
+
+The principal benefit of explicit ordering validation
+would therefore be:
+
+- Direct verification of ordering requirements where
+  methodologically significant.
+- Earlier identification of ordering discrepancies.
+- Improved diagnostic resolution when downstream
+  analytical discrepancies arise.
+- Reusable verification capability for subsequent
+  migration stages.
+
+Assess whether this can be accommodated through a
+minimal, optional extension to the existing validation
+framework.
+
+Preserve existing functionality and interfaces.
+Do not introduce automated checkpoint discovery,
+root-cause analysis infrastructure or unrelated features.
+
+Distinguish the evidence already established through
+successful downstream validation from the additional
+assurance provided by explicit ordering checks.
