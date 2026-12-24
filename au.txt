@@ -1,0 +1,27 @@
+Proceed with the proposed optional, contract-controlled
+observation-sequence check.
+
+Preserve backward compatibility with existing validation
+contracts and existing comparison behavior.
+
+Perform sequence verification before any sorting or
+key-based alignment. Report ordering discrepancies
+independently of value discrepancies.
+
+Where sequence equivalence is required by the contract,
+an ordering discrepancy must constitute a validation failure.
+
+Provide:
+
+1. Updated implementation files.
+2. Focused pytest tests.
+3. An example of the updated dataset contract.
+4. Instructions for executing the tests and validating
+   the relevant Stage 01 dataset boundaries.
+5. Updates to the existing validation documentation.
+
+Do not redesign the framework or introduce additional
+functionality.
+
+Once implemented and verified, return to the outstanding
+Batch 1 completion requirements.
